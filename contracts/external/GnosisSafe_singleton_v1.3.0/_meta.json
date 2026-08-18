@@ -1,0 +1,31 @@
+{
+  "address": "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
+  "chainid": 1,
+  "ContractName": "GnosisSafe",
+  "Proxy": "0",
+  "Implementation": "",
+  "CompilerVersion": "v0.7.6+commit.7338295f",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "GNU LGPLv3",
+  "ConstructorArguments": "",
+  "verified": true,
+  "files": [
+    "contracts/GnosisSafe.sol",
+    "contracts/base/Executor.sol",
+    "contracts/base/FallbackManager.sol",
+    "contracts/base/GuardManager.sol",
+    "contracts/base/ModuleManager.sol",
+    "contracts/base/OwnerManager.sol",
+    "contracts/common/Enum.sol",
+    "contracts/common/EtherPaymentFallback.sol",
+    "contracts/common/SecuredTokenTransfer.sol",
+    "contracts/common/SelfAuthorized.sol",
+    "contracts/common/SignatureDecoder.sol",
+    "contracts/common/Singleton.sol",
+    "contracts/common/StorageAccessible.sol",
+    "contracts/external/GnosisSafeMath.sol",
+    "contracts/interfaces/ISignatureValidator.sol"
+  ]
+}

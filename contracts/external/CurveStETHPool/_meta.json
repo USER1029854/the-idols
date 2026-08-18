@@ -1,0 +1,18 @@
+{
+  "address": "0xDC24316b9AE028F1497c275EB9192a3Ea0f67022",
+  "chainid": 1,
+  "ContractName": "Vyper_contract",
+  "Proxy": "0",
+  "Implementation": "",
+  "CompilerVersion": "vyper:0.2.8",
+  "OptimizationUsed": "1",
+  "Runs": "1",
+  "EVMVersion": "Default",
+  "LicenseType": "None",
+  "ConstructorArguments": "",
+  "verified": true,
+  "files": [
+    "Contract.vy"
+  ],
+  "language": "Vyper"
+}

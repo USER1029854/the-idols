@@ -1,0 +1,28 @@
+{
+  "address": "0x2e94c074d7360dCcf0D7B2891D867b734978E8Ad",
+  "chainid": 1,
+  "ContractName": "OfferingRefundContract",
+  "Proxy": "0",
+  "Implementation": "",
+  "CompilerVersion": "v0.8.9+commit.e5eed63a",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "EVMVersion": "Default",
+  "LicenseType": "",
+  "ConstructorArguments": "",
+  "verified": true,
+  "files": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "@openzeppelin/contracts/utils/Address.sol",
+    "@openzeppelin/contracts/utils/Context.sol",
+    "@openzeppelin/contracts/utils/Strings.sol",
+    "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol",
+    "contracts/OfferingRefundContract.sol",
+    "contracts/VirtueToken.sol",
+    "hardhat/console.sol"
+  ]
+}

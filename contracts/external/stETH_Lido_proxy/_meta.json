@@ -1,0 +1,17 @@
+{
+  "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+  "chainid": 1,
+  "ContractName": "AppProxyUpgradeable",
+  "Proxy": "1",
+  "Implementation": "0x028271e30a695c0527a0c50ca30603fed004cdb0",
+  "CompilerVersion": "v0.4.24+commit.e67f0147",
+  "OptimizationUsed": "1",
+  "Runs": "10000",
+  "EVMVersion": "Default",
+  "LicenseType": "GNU GPLv3",
+  "ConstructorArguments": "",
+  "verified": true,
+  "files": [
+    "Contract.sol"
+  ]
+}
