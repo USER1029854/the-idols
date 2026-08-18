@@ -62,6 +62,20 @@ enumerated in [`UNRESOLVED.md`](UNRESOLVED.md).
 Full machine-readable index with every address, role, and file path:
 [`addresses.json`](addresses.json).
 
+### Security audit result
+A full exploit audit of the five bespoke contracts is in [`audit/findings.md`](audit/findings.md),
+backed by a complete entry-point enumeration ([`audit/entry-points.md`](audit/entry-points.md))
+and a state-dependency / composition map ([`audit/state-dependency-map.md`](audit/state-dependency-map.md)).
+Headline: **one real code-level bug — a reentrancy double-spend in the marketplace's
+`acceptBidForGod`/`buyGod` (missing `nonReentrant`) that lets an attacker recover a bid
+while it is also paid out as proceeds, draining pooled ETH and taking NFTs for free.**
+It is **currently neutralized** by the live `allowAllContracts = false` flag (an attacker
+contract cannot receive a god, so the ERC-721 callback never fires) but **becomes
+critical the instant that flag is set to `true`** — its constructor default and an
+intended owner toggle. No theft path reachable under the current configuration by an
+arbitrary attacker was found; every other entry point and composition is individually
+cleared in the two artifacts.
+
 ### Two directions, resolved
 - **Downstream (what the targets lean on):** VirtueToken ↔ IdolMain (mutual immutable
   refs); IdolMain → stETH, marketplace, mint contract, team Safe, treasury Safe;
@@ -134,6 +148,9 @@ state/
   configuration-state.md      ← every live parameter the code's correctness depends on (+ ⚑ flags)
   integrity-checks.md         ← OZ vs v4.5.0 diff, canonical-address confirmations
 audit/
+  findings.md                 ← SECURITY AUDIT: the exploit analysis + verdict
+  entry-points.md             ← Artifact 1: complete externally-reachable entry-point enumeration
+  state-dependency-map.md     ← Artifact 2: writer→reader compositions, repetition & boundary cases
   simulation-results.md       ← empirical: every privileged guard reverts for an outsider
 UNRESOLVED.md                 ← the off-chain / residual-trust list, with evidence bounds
 tools/                        ← the scripts used to build this repo (reproducible)
