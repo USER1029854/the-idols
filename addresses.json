@@ -1,0 +1,29 @@
+{
+  "system": "The Idols (VIRTUE / IDOL gods)",
+  "chain": "ethereum",
+  "chainId": 1,
+  "snapshotContext": "live reads taken 2026-08-18 against mainnet head",
+  "deployerEOA": "0x1a898355C4939e1e4b15330D4Da1FC028a8DAD66",
+  "targets": [
+    {"name": "IdolMain", "address": "0x439cAc149B935AE1d726569800972E1669d17094", "verified": true, "path": "contracts/IdolMain/contracts/IdolMain.sol"},
+    {"name": "VirtueToken", "address": "0x9416bA76e88D873050A06e5956A3EBF10386b863", "verified": true, "path": "contracts/VirtueToken/contracts/VirtueToken.sol"}
+  ],
+  "bespoke": [
+    {"name": "IdolMintContract", "address": "0x7B4b02372d8e54c1C0454D97F01D85eF203cdC5e", "verified": true, "path": "contracts/IdolMintContract/contracts/IdolMintContract.sol", "role": "initial dutch-auction mint; owner=TreasurySafe"},
+    {"name": "IdolMarketplace", "address": "0x4CE4f4c4891876fFc0670BD9a25FCc4597db3bBF", "verified": true, "path": "contracts/IdolMarketplace/contracts/IdolMarketplace.sol", "role": "NFT marketplace; inherits VirtueStaking; owner=deployer EOA; has VIRTUE transferFrom bypass + NFT transfer bypass"},
+    {"name": "VirtueStaking", "address": "0x4CE4f4c4891876fFc0670BD9a25FCc4597db3bBF", "verified": true, "path": "contracts/IdolMarketplace/contracts/VirtueStaking.sol", "role": "base of IdolMarketplace (same address) - VIRTUE staking + ETH royalty distribution"},
+    {"name": "OfferingRefundContract", "address": "0x2e94c074d7360dCcf0D7B2891D867b734978E8Ad", "verified": true, "path": "contracts/OfferingRefundContract/contracts/OfferingRefundContract.sol", "role": "Merkle-gated ETH refund of dutch-auction overpayment; owner=deployer EOA"}
+  ],
+  "externalCanonical": [
+    {"name": "stETH (Lido) proxy", "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84", "verified": true, "type": "AppProxyUpgradeable", "path": "contracts/external/stETH_Lido_proxy", "implementation": "0x028271E30a695c0527A0C50cA30603feD004cDb0"},
+    {"name": "stETH (Lido) implementation", "address": "0x028271E30a695c0527A0C50cA30603feD004cDb0", "verified": true, "type": "Lido", "path": "contracts/external/stETH_Lido_impl"},
+    {"name": "Curve stETH/ETH pool (steCRV)", "address": "0xDC24316b9AE028F1497c275EB9192a3Ea0f67022", "verified": true, "type": "Vyper", "path": "contracts/external/CurveStETHPool", "coins": ["0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE (ETH)", "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84 (stETH)"]},
+    {"name": "Gnosis Safe singleton v1.3.0", "address": "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552", "verified": true, "path": "contracts/external/GnosisSafe_singleton_v1.3.0", "runtimeCodehash": "0xbba688fbdb21ad2bb58bc320638b43d94e7d100f6f3ebaab0a4e4de6304b1c2e"},
+    {"name": "GnosisSafeProxy (shell)", "address": "0x82AF9d2Ea81810582657f6DC04B1d7d0D573F616", "verified": true, "path": "contracts/external/GnosisSafeProxy", "note": "same proxy bytecode used at both Safe addresses"}
+  ],
+  "authorities": [
+    {"name": "TreasurySafe / protocol owner", "address": "0x82AF9d2Ea81810582657f6DC04B1d7d0D573F616", "type": "GnosisSafe 5-of-8", "controls": ["owner of IdolMain", "owner of IdolMintContract", "holds treasury VIRTUE + ETH"]},
+    {"name": "Deployer EOA / marketplace+refund owner", "address": "0x1a898355C4939e1e4b15330D4Da1FC028a8DAD66", "type": "EOA", "controls": ["owner of IdolMarketplace/VirtueStaking (addExtraReward)", "owner of OfferingRefundContract (setMerkleRoot)", "deployer of all 5 bespoke contracts"]},
+    {"name": "TeamSafe", "address": "0x96030FAC0c69796df46dA4a2ba5a942a04A3Ee2B", "type": "GnosisSafe 3-of-5", "controls": ["receives VIRTUE team rewards via IdolMain.claimTeamIdol"]}
+  ]
+}
